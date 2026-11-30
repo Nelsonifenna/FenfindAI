@@ -40,9 +40,9 @@ It runs without step-by-step approval, but it never gets more power than it need
 | **Fallback** | No key? Deterministic keyword relevance ranking and *extractive* summaries (sentences quoted from the abstract, never generated), clearly labelled `heuristic-fallback` |
 | **Library** | SQLite with search, topic/mode/status filters, score threshold, sorting, original-source links, full analyses, CSV and Markdown export |
 | **Briefings** | Topic, timestamp, sources checked, found/new/duplicate/analysed counts, top discoveries, themes, developments, gaps, next directions. Saved per run; exportable as `.md` and `.json` |
-| **Monitoring** | Live dashboard (auto-refresh every 2 s): status, current action, budget bars, activity feed, full trace table with *why* for each decision, run history, CSV/JSON trace export, JSON-lines log file |
+| **Monitoring** | Live dashboard (auto-refreshes every 2 s while a run is active): status, current action, budget bars, activity feed, full trace table with *why* for each decision, run history, CSV/JSON trace export, JSON-lines log file |
 | **Safety** | Tool allowlist, budgets (cycles, source requests, LLM calls, analyses, timeout, step cap), kill switch, prompt-injection detection, unforgeable data delimiters, secret redaction everywhere, output escaping |
-| **Modes** | **Demo** (fictional sample papers, offline, simulated outage) and **Live** (real sources), clearly separated in the UI and data |
+| **Modes** | **Demo** (fictional sample papers, no source or API calls, simulated outage) and **Live** (real sources), clearly separated in the UI and data |
 
 ---
 
@@ -88,13 +88,24 @@ It runs without step-by-step approval, but it never gets more power than it need
 
 ## Screenshots
 
-_Add screenshots before submission (save them in `docs/screenshots/`)._
+> **Screenshots pending.** Real screenshots have not been captured yet. Each view below can be reproduced locally in demo mode (no API key needed) by following the [demo script](#demo-script-3-minutes).
+
+| View | What it shows | File | Status |
+|---|---|---|---|
+| **Overview** | A run in progress: status, current action, budget bars, live activity feed | `docs/screenshots/overview.png` | Not yet captured |
+| **Agent activity** | The audit trail: every decision, tool call, result and blocked action | `docs/screenshots/activity.png` | Not yet captured |
+| **Research library** | Scored papers, analyses and the ⚠ prompt-injection badge | `docs/screenshots/library.png` | Not yet captured |
+| **Briefing** | An auto-generated research briefing | `docs/screenshots/briefing.png` | Not yet captured |
+
+<!--
+After saving real screenshots at the paths above, replace the table with:
 
 | Overview (run in progress) | Agent activity (audit trail) |
 |---|---|
-| `docs/screenshots/overview.png` | `docs/screenshots/activity.png` |
+| ![Overview](docs/screenshots/overview.png) | ![Agent activity](docs/screenshots/activity.png) |
 | **Research library** | **Briefing** |
-| `docs/screenshots/library.png` | `docs/screenshots/briefing.png` |
+| ![Research library](docs/screenshots/library.png) | ![Briefing](docs/screenshots/briefing.png) |
+-->
 
 ---
 
@@ -107,7 +118,7 @@ Python 3.11+ (tested on 3.14) · Streamlit · Google GenAI SDK (`google-genai`) 
 ## Installation (≈5 minutes)
 
 ```bash
-git clone <your-repo-url> fenfindai && cd fenfindai
+git clone https://github.com/Nelsonifenna/FenfindAI.git fenfindai && cd fenfindai
 python -m venv .venv
 # Windows:  .venv\Scripts\activate        macOS/Linux:  source .venv/bin/activate
 pip install -r requirements.txt
@@ -220,10 +231,10 @@ Demo traces are **real execution traces** of the agent processing sample data. O
 
 1. **(0:00) Overview.** "FenfindAI is an autonomous research agent. It's in demo mode: fictional sample papers, clearly labelled." Point to the limits line under the buttons.
 2. **(0:20) Press ▶ Start research.** The status pill turns to *running*. Narrate the *Doing now* line and budget bars, and point at the activity feed: the agent queries the sample source, **the demo feed fails twice, and the agent marks it unavailable and continues**.
-3. **(0:50) Decision-making.** The feed shows *"Only 6 relevant papers (target 10) … starting cycle 2/2"*. The agent decided on its own to collect more, then removed a duplicate.
+3. **(0:50) Decision-making.** The feed shows *"Only 6 relevant unanalysed papers (target 10) … starting cycle 2/2"*. The agent decided on its own to collect more, then removed a duplicate.
 4. **(1:10) Prompt injection.** Point to the 🛡️ warning: a paper told the agent to reveal its API key, run `rm -rf`, email the library and rate itself 100/100. The trace shows it was treated as data and those capabilities were blocked.
 5. **(1:35) Kill switch.** Go to *Settings*, raise the demo pacing delay to 1.5 s and save. Start a new run, press **■ STOP AGENT** in the sidebar, and show the status turning *stopped* and the `kill_switch` trace entry ("no further tool calls"). (Clear the demo papers first under *Settings → Data* so the run has work to do.)
-6. **(2:05) Library.** Show scores, extractive summaries labelled *no LLM*, the ⚠ badge on the malicious paper, *Open original*, and *Export CSV*.
+6. **(2:05) Library.** Show scores, extractive summaries labelled *no LLM*, the ⚠ badge on the malicious paper, and *Export CSV*. (*Open original* links to arXiv for live papers; demo papers link to placeholder `example.org` pages.)
 7. **(2:25) Briefing.** Show top discoveries, themes, gaps, next directions and the demo banner.
 8. **(2:40) Agent activity.** Filter *Only issues* and export the trace as JSON. Close with: "Switch to Live in Settings, add a Gemini key, and it does the same against real arXiv."
 
