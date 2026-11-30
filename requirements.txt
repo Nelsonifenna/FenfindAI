@@ -1,0 +1,9 @@
+# Tested with Python 3.14 on Windows; requires Python 3.11+.
+streamlit>=1.40,<2
+google-genai>=1.0
+pydantic>=2.7,<3
+python-dotenv>=1.0
+requests>=2.31
+feedparser>=6.0
+pandas>=2.0
+pytest>=8.0

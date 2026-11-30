@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title>arXiv Query: test fixture</title>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01234v2</id>
+    <published>2026-11-20T18:00:00Z</published>
+    <title>Safe Tool Use for
+      LLM Agents</title>
+    <summary>  We study tool use by LLM agents and propose a permission layer.
+    Results show fewer unsafe actions.  </summary>
+    <author><name>Alice Example</name></author>
+    <author><name>Bob Example</name></author>
+    <link href="http://arxiv.org/abs/2611.01234v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2611.01234v2" rel="related" type="application/pdf"/>
+    <arxiv:primary_category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.05678v1</id>
+    <published>2026-11-19T10:00:00Z</published>
+    <title>Multi-Agent Coordination Benchmarks</title>
+    <summary>A benchmark for multi-agent coordination among autonomous agents.</summary>
+    <author><name>Carol Example</name></author>
+    <link href="http://arxiv.org/abs/2611.05678v1" rel="alternate" type="text/html"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+</feed>
