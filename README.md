@@ -1,10 +1,56 @@
 # FenfindAI: an autonomous research agent
 
-**Track:** Research & Study · AgentWare 2026
+**FenfindAI is an autonomous research agent that discovers, evaluates, and analyzes AI research papers while detecting prompt injection and safely managing its own research workflow.**
 
-FenfindAI watches public research sources, finds papers relevant to your topic, screens and ranks them, analyses the best ones, stores everything in a persistent library, and writes a research briefing. It does all of this **unattended**, inside explicit safety limits, with a full audit trail and a working kill switch.
+**Track:** Research & Study · AgentWare 2026 · **Licence:** MIT · **Tests:** 120 offline tests, including 36 internal safety tests
 
-> **Try it in 2 minutes without an API key:** `pip install -r requirements.txt`, then `streamlit run app.py`, then press **▶ Start research**. Demo mode uses clearly-labelled fictional sample papers and makes no source or API calls.
+| | |
+|---|---|
+| 🌐 **Live demo** | *Not deployed yet.* The dashboard runs locally; see [Quick start for judges](#quick-start-for-judges). |
+| 🎬 **Demo video** | [Watch on YouTube](https://youtu.be/Eq72UT9Oem0) |
+
+**Jump to:** [Why it's different](#why-fenfindai-is-different) · [Screenshots](#screenshots) · [Safety design](#safety-design) · [Demo vs live](#demo-mode-vs-live-mode) · [Testing](#testing) · [Limitations](#limitations)
+
+---
+
+## At a glance
+
+- **What it is:** an agent that runs a research cycle on its own. It collects papers, screens and ranks them, analyses the best ones, saves them to a library and writes a briefing.
+- **The problem:** keeping up with AI research means checking several sources daily and skimming hundreds of abstracts. An agent that reads untrusted internet text can also be hijacked by it.
+- **Why it's autonomous:** after you press start, the agent decides on its own whether to collect more, which papers to analyse, how to recover from a failed source, and when to stop. Every decision is logged with its reason.
+- **Prompt-injection defence:** paper text is treated as data. It is scanned for injected instructions and wrapped in delimiters it can't forge. The LLM gets no tools and must return a fixed JSON schema, so even a hijacked model can't take actions.
+- **Safety boundaries:** a 9-tool allowlist with no shell, deletion, email, posting, payment or credential access. Hard budgets, a kill switch, and secret redaction in all stored output.
+- **How to try it:** demo mode needs no API key and no network calls (see below).
+
+## Quick start for judges
+
+```bash
+git clone https://github.com/Nelsonifenna/FenfindAI.git fenfindai && cd fenfindai
+python -m venv .venv
+# Windows:  .venv\Scripts\activate        macOS/Linux:  source .venv/bin/activate
+pip install -r requirements.txt
+streamlit run app.py          # open http://localhost:8501 and press ▶ Start research
+python -m pytest              # optional: 120 offline tests, no API key or network needed
+```
+
+Demo mode is the default. It uses **clearly labelled fictional sample papers**, makes no source or API calls, and includes a simulated feed outage and a malicious prompt-injection paper, so you can watch the agent handle both. Without a Gemini key, analysis uses a labelled extractive fallback. Nothing is generated or presented as LLM output.
+
+---
+
+## Why FenfindAI is different
+
+| # | Capability | How it works |
+|---|---|---|
+| 1 | **Autonomous multi-cycle research decisions** | A deterministic policy loop (observe → decide → act) chooses each step: whether to start another collection cycle when too few relevant papers were found, which papers to analyse first, and when to stop. The LLM never chooses actions. |
+| 2 | **Real research source collection** | Live mode queries the arXiv Atom API and RSS feeds, with timeouts, bounded retries, `Retry-After` support and source failover. |
+| 3 | **Relevance screening and duplicate elimination** | Papers are de-duplicated within a run, across sources and against the existing library. Keyword relevance screening applies a configurable threshold, and Gemini re-scores papers during analysis when a key is configured. |
+| 4 | **Prompt-injection detection and isolation** | Every item is scanned for instruction overrides, secret exfiltration, shell, email, config and score tampering. Untrusted text is wrapped in random-nonce delimiters. A flagged paper's LLM score is discarded and its injected sentences are dropped from fallback summaries. |
+| 5 | **Bounded tool permissions** | A registry enforces a 9-tool allowlist on every call and refuses to register anything else. No shell, deletion, email, posting, payment or credential tools exist, and a test enforces this. |
+| 6 | **Hard execution budgets** | Limits on cycles, source requests (charged per HTTP attempt), LLM calls (one reserved for the briefing), analyses, run timeout and total agent steps. |
+| 7 | **Kill switch** | The dashboard STOP button, `python -m agent.cli --stop` or `Ctrl+C` sets a persistent flag. It is checked before every decision, tool call and HTTP attempt. A stopped run is recorded as `stopped` and produces no briefing. |
+| 8 | **Full action trace and audit trail** | Every decision and tool call is recorded with its stage, inputs, outcome, status and reason. Safety events name the capabilities that were blocked. You can view the trace in the dashboard, export it as CSV or JSON, or read the redacted JSON-lines log. |
+
+The pattern-based injection scan is a monitoring signal. The protection comes from the architecture: the LLM can't choose actions, tools are allowlisted, and output must fit a fixed schema. See [Limitations](#limitations).
 
 ---
 
