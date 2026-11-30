@@ -32,7 +32,7 @@ h1, h2, h3, .sc-display { font-family: 'Fraunces', Georgia, serif !important; le
 code, .sc-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace !important; }
 .block-container { padding-top: 2rem; max-width: 1280px; }
 section[data-testid="stSidebar"] { background: #17191E; }
-section[data-testid="stSidebar"] * { color: #E9E6DE; }
+section[data-testid="stSidebar"] *:not(.sc-pill):not(.sc-mode) { color: #E9E6DE; }
 section[data-testid="stSidebar"] a[data-testid="stSidebarNavLink"] span { color: #E9E6DE !important; }
 section[data-testid="stSidebar"] a[aria-current="page"] { background: rgba(194,65,12,.25) !important; }
 .sc-brand { font-family: 'Fraunces', Georgia, serif; font-size: 1.7rem; font-weight: 600; color: #F6F4EF; line-height: 1; }
