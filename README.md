@@ -252,7 +252,7 @@ Demo traces are **real execution traces** of the agent processing sample data. O
 - **Injection detection is pattern-based** and can produce false positives or negatives. It is a monitoring signal; the architectural defences (no LLM-driven actions, allowlist, schema output) are what actually protect the agent.
 - **Kill-switch granularity.** Stops take effect at the next checkpoint. An in-flight HTTP or Gemini request (bounded by its timeout) finishes first; its result is logged but not saved, and no further tool call is made.
 - **Gemini path verified with a mocked client only.** The tests exercise the analysis and synthesis code against a fake `google-genai` client. Run one live run with your own key before relying on it.
-- **Single-user, local app.** No authentication. Runs execute in a thread inside the Streamlit process; if the process restarts mid-run, that run is marked `interrupted`.
+- **Single-user, local app.** No authentication, so the dashboard binds to `localhost` only (`.streamlit/config.toml`). Don't expose it on a shared network. Runs execute in a thread inside the Streamlit process; if the process restarts mid-run, that run is marked `interrupted`.
 - **arXiv RSS feeds** only list the current day's announcements and are empty on weekends.
 - **Library topic** stores the most recent topic a paper was screened under.
 

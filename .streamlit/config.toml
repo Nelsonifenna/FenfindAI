@@ -11,3 +11,5 @@ gatherUsageStats = false
 
 [server]
 headless = true
+# The dashboard has no authentication, so only accept connections from this machine.
+address = "localhost"

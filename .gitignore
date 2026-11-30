@@ -11,6 +11,14 @@ logs/
 *.db-wal
 *.db-shm
 
+# Temporary / generated files
+*.tmp
+*.log
+*.swp
+*~
+.coverage
+htmlcov/
+
 # Python
 .venv/
 venv/
