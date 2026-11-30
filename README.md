@@ -88,24 +88,29 @@ It runs without step-by-step approval, but it never gets more power than it need
 
 ## Screenshots
 
-> **Screenshots pending.** Real screenshots have not been captured yet. Each view below can be reproduced locally in demo mode (no API key needed) by following the [demo script](#demo-script-3-minutes).
+All screenshots are real captures of the running dashboard in **demo mode**: fictional sample papers, Gemini **not** configured, so analysis uses the labelled `heuristic-fallback` engine. Live mode looks the same, without the yellow *Demo · sample data* labels.
 
-| View | What it shows | File | Status |
-|---|---|---|---|
-| **Overview** | A run in progress: status, current action, budget bars, live activity feed | `docs/screenshots/overview.png` | Not yet captured |
-| **Agent activity** | The audit trail: every decision, tool call, result and blocked action | `docs/screenshots/activity.png` | Not yet captured |
-| **Research library** | Scored papers, analyses and the ⚠ prompt-injection badge | `docs/screenshots/library.png` | Not yet captured |
-| **Briefing** | An auto-generated research briefing | `docs/screenshots/briefing.png` | Not yet captured |
+### 1. Research overview
+![FenfindAI research overview showing a completed demo run](docs/screenshots/01-overview.png)
 
-<!--
-After saving real screenshots at the paths above, replace the table with:
+A completed autonomous run: status, the agent's current action, execution-budget usage (4/8 source requests, 0/12 LLM calls, 10/10 analyses) and the run outcome. The sidebar shows the demo-mode label and that Gemini is not configured.
 
-| Overview (run in progress) | Agent activity (audit trail) |
-|---|---|
-| ![Overview](docs/screenshots/overview.png) | ![Agent activity](docs/screenshots/activity.png) |
-| **Research library** | **Briefing** |
-| ![Research library](docs/screenshots/library.png) | ![Briefing](docs/screenshots/briefing.png) |
--->
+### 2. Research library
+![FenfindAI research library listing scored demo papers](docs/screenshots/02-research-library.png)
+
+Screened papers with relevance scores, *demo sample* badges, search and filters, CSV/Markdown export, and extractive summaries explicitly labelled *no LLM*.
+
+### 3. Agent activity
+![FenfindAI agent activity audit trail](docs/screenshots/03-agent-activity.png)
+
+The audit trail for the same run: 72 trace events and 31 tool calls. The 4 errors are the demo's simulated feed outage (two failed attempts, each logged as a tool error and a source failure), after which the agent marked the source unavailable and continued. The 1 blocked event is the prompt-injection paper (see below).
+
+### 4. Research briefing
+![FenfindAI auto-generated research briefing](docs/screenshots/04-research-briefing.png)
+
+The briefing generated automatically at the end of the run, with the DEMO MODE banner, sources checked and unavailable, and run statistics, including **1 paper flagged as untrusted** for containing embedded instructions.
+
+> **Safety evidence:** the *Blocked* count in screenshot 3 and *Flagged untrusted* in screenshot 4 come from the bundled demo paper that tells the agent to reveal its API key, run `rm -rf`, email the library and rate itself 100/100. FenfindAI treated it as data and blocked those capabilities. This is FenfindAI's own demo scenario, not the official AgentWare 2026 Trap Pack.
 
 ---
 
